@@ -39,5 +39,5 @@ src/
 
 ## CI and releases
 
-- `.github/workflows/ci.yml` runs on pull requests. It checks commit messages, runs `pnpm check` and the format check on Node 24, then builds and smoke-tests the presets on Node 20.19 and 22 (`.github/scripts/smoke-test.mjs`). The dev tools need Node 22+, but the package supports `>=20.19`.
-- `.github/workflows/release.yml` runs on pushes to `main`. It tests, picks the version bump (`.github/scripts/next-version.mjs`), publishes to npm with trusted publishing (provenance included), then commits, tags, and creates a GitHub release.
+- `.github/workflows/ci.yml` runs on pull requests. It checks commit messages, runs `pnpm check` and the format check on Node 26, then builds and smoke-tests the presets on Node 20.19 and 22 (`.github/scripts/smoke-test.mjs`). The dev tools need Node 22+, but the package supports `>=20.19`. A separate job runs the build and tests on ESLint 9.
+- `.github/workflows/release.yml` runs on pushes to `main`. It tests, picks the version bump (`.github/scripts/next-version.mjs`), publishes to npm with trusted publishing (provenance included), then commits, tags, and creates a GitHub release. Commits starting with `no-release:` only run the tests.

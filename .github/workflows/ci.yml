@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           cache: pnpm
 
       - name: Install dependencies
@@ -39,8 +39,35 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
+  # The peer range covers ESLint 9 as well, so run the tests on it too. The
+  # workspace override pins ESLint 10, so swap it before installing.
+  eslint-9:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Install dependencies with ESLint 9
+        run: |
+          set -euo pipefail
+          sed -i 's/^  eslint: .*/  eslint: ^9.39.0/' pnpm-workspace.yaml
+          pnpm install --no-frozen-lockfile
+          pnpm exec eslint --version
+
+      - name: Build and test
+        run: pnpm build && pnpm test
+
   # The dev tooling needs Node 22+, but the package supports Node >=20.19:
-  # build on Node 24, then load and run the built presets on older versions.
+  # build on Node 26, then load and run the built presets on older versions.
   node-compat:
     runs-on: ubuntu-latest
     strategy:
@@ -53,10 +80,10 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
-      - name: Setup Node 24 (build)
+      - name: Setup Node 26 (build)
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           cache: pnpm
 
       - name: Install dependencies

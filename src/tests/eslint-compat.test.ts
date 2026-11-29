@@ -26,7 +26,15 @@ describe("ESLint compatibility", () => {
     });
     const script = `
       import { ESLint } from ${JSON.stringify(ESLINT_URL)};
-      const { default: config } = await import(${JSON.stringify(pathToFileURL(join(DIST, "storybook.mjs")).href)});
+      const presets = await Promise.all(
+        ${JSON.stringify(
+          ["next.mjs", "storybook.mjs"].map((entry) => {
+            return pathToFileURL(join(DIST, entry)).href;
+          }),
+        )}.map(async (url) => (await import(url)).default),
+      );
+      // Next.js and Storybook together register every bundled plugin.
+      const config = presets.flat();
       const rules = [];
       for (const { plugins = {} } of config) {
         for (const [prefix, plugin] of Object.entries(plugins)) {
