@@ -30,15 +30,16 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/), e.g
 
 ## Releases
 
-Every merge to `main` publishes a new version to npm. The commit message on `main` picks the version bump:
+Every merge to `main` publishes a new version to npm, unless its message starts with `no-release:`. The commit message on `main` picks the version bump:
 
 | Message starts with | Bump  | Example                     |
 | ------------------- | ----- | --------------------------- |
 | `major:`            | major | `major: drop TypeScript 5`  |
 | `minor:`            | minor | `minor: add a Vue preset`   |
+| `no-release:`       | none  | `no-release: update docs`   |
 | anything else       | patch | `fix: count JSX text lines` |
 
-When squash-merging, set the merge commit's title accordingly. Release commits (`chore(release): ...`) don't trigger another release.
+When squash-merging, set the merge commit's title accordingly. A `no-release:` commit is still tested, just not published. Release commits (`chore(release): ...`) don't trigger another release.
 
 ## Pull requests
 

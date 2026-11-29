@@ -63,6 +63,11 @@ export const baseConfigs: Linter.Config[] = [
     },
     rules: {
       ...pluginJs.configs.recommended.rules,
+      // In ESLint 10's recommended config but not ESLint 9's. @eslint/js 10
+      // requires ESLint 10, so v9 is used and these are added here.
+      "no-unassigned-vars": "error",
+      "no-useless-assignment": "error",
+      "preserve-caught-error": "error",
       ...tsPlugin.configs["recommended-type-checked"]?.rules,
       ...tsPlugin.configs["stylistic-type-checked"]?.rules,
       ...(prettier.configs?.["recommended"] as Linter.Config | undefined)

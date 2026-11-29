@@ -79,7 +79,7 @@
     "prepublishOnly": "pnpm check"
   },
   "peerDependencies": {
-    "eslint": ">=10.13.0",
+    "eslint": "^9.39.0 || >=10.13.0",
     "prettier": ">=3.0.0",
     "typescript": ">=5.0.0 <7.0.0"
   },
@@ -97,7 +97,7 @@
   "dependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint-react/eslint-plugin": "^5.28.2",
-    "@eslint/js": "^10.0.1",
+    "@eslint/js": "^9.39.5",
     "@next/eslint-plugin-next": "^16.4.2",
     "@typescript-eslint/eslint-plugin": "^8.71.2",
     "@typescript-eslint/parser": "^8.71.2",

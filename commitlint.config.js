@@ -1,5 +1,6 @@
 // Conventional Commits plus the release prefixes this repo uses:
-// `major:` / `minor:` pick the version bump, `patch:` (or any other type) is a patch.
+// `major:` / `minor:` pick the version bump, `patch:` (or any other type) is a patch,
+// and `no-release:` skips the release.
 export default {
   extends: ["@commitlint/config-conventional"],
   rules: {
@@ -10,6 +11,7 @@ export default {
         "major",
         "minor",
         "patch",
+        "no-release",
         "build",
         "chore",
         "ci",

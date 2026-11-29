@@ -9,14 +9,14 @@ Shared ESLint flat configs for TypeScript projects, with type-aware rules, Prett
 ## Requirements
 
 - Node.js `>=20.19`
-- ESLint `>=10.13`
+- ESLint 9 (`>=9.39`) or 10 (`>=10.13`)
 - Prettier `>=3`
 - TypeScript `>=5 <7`, installed in your project. TypeScript 7 is not supported, because typescript-eslint needs the compiler API it removed.
 
 ## Install
 
 ```bash
-pnpm add -D @webadeva/eslint-config eslint prettier typescript@6
+pnpm add -D @webadeva/eslint-config eslint prettier typescript@6 prettier-plugin-organize-imports
 ```
 
 Use `typescript@6`, not a bare `typescript`. A bare install pulls the latest version, which may be TypeScript 7 (or later), and that isn't supported.
@@ -36,7 +36,7 @@ export default config;
 | Base      | `@webadeva/eslint-config`           | TypeScript, Prettier    |
 | React     | `@webadeva/eslint-config/react`     | Base + React + JSX a11y |
 | Next.js   | `@webadeva/eslint-config/next`      | React + Next.js         |
-| Storybook | `@webadeva/eslint-config/storybook` | Next.js + Storybook     |
+| Storybook | `@webadeva/eslint-config/storybook` | React + Storybook       |
 
 `@webadeva/eslint-config/base` is an alias of the base preset. Only the base preset can be loaded with `require()`. The others are ESM-only because `@eslint-react` is.
 
